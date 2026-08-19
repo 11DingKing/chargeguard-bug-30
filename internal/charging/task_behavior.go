@@ -11,11 +11,11 @@ type TaskRecorder interface {
 }
 
 func RunTask(ctx context.Context, r TaskRecorder) error {
-	if err := r.Publish(ctx, "verified"); err != nil {
-		return fmt.Errorf("publish task: %w", err)
-	}
 	if err := r.Commit(ctx); err != nil {
 		return fmt.Errorf("commit task: %w", err)
+	}
+	if err := r.Publish(ctx, "verified"); err != nil {
+		return fmt.Errorf("publish task: %w", err)
 	}
 	return nil
 }
